@@ -8,7 +8,7 @@ namespace aparatura.data.Concrete
     {
         public async ValueTask DisposeAsync()
             => await context.DisposeAsync();
-
+ 
         public IReadRepository<T> GetReadRepository<T>() where T : BaseEntity
             => new ReadRepository<T>(context);
 
