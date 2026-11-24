@@ -1,0 +1,1795 @@
+﻿@model HomeDto
+@ViewBag.Title="Professional Audio Avadanlıqları və Səs Sistemləri | Aparatura Satışı"
+
+
+
+<section id="home" class="relative min-h-screen flex flex-col justify-center overflow-hidden "
+         style="padding-top: 80px;">
+    <div class="absolute inset-0"><img
+            src=@(ViewBag.ImageUrl + Model.Header.BackgroundImageUrl)
+            alt="Professional concert stage with sound systems" class="w-full h-full object-cover"
+            style="opacity: 0.2;" fetchpriority="high" decoding="async">
+        <div class="absolute inset-0"
+             style="background: linear-gradient(rgba(11, 11, 11, 0.7) 0%, rgba(11, 11, 11, 0.3) 40%, rgba(11, 11, 11, 0.8) 80%, rgb(11, 11, 11) 100%);"></div>
+        <div class="absolute inset-0"
+             style="background: radial-gradient(at 30% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 60%);"></div>
+        <div class="absolute inset-0"
+             style="background: radial-gradient(at 80% 20%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);"></div>
+    </div>
+    <div class="absolute top-0 left-[15%] w-px h-[60%] opacity-20"
+         style="background: linear-gradient(rgba(245, 158, 11, 0.8), transparent);"></div>
+    <div class="absolute top-0 left-[30%] w-px h-[45%] opacity-10"
+         style="background: linear-gradient(rgba(245, 158, 11, 0.6), transparent);"></div>
+    <div class="absolute top-0 right-[25%] w-px h-[55%] opacity-15"
+         style="background: linear-gradient(rgba(245, 158, 11, 0.7), transparent);"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-2 gap-16 items-center  min-h-[calc(100vh-80px)] py-20">
+            <div class="animate" data-direction="left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
+                     style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); opacity: 1; transform: none;">
+                    <div class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></div>
+                    <span
+                        class="header-span">@Model.Header.Title</span>
+                </div>
+                @Html.Raw(@Model.Header.Content)
+                <p class="mb-10 max-w-lg"
+                   style="font-family: Inter, sans-serif; font-size: 1.05rem; line-height: 1.7; color: rgb(154, 154, 154); font-weight: 400; opacity: 1; transform: none;">
+                    @Model.Header.Description
+                </p>
+                <div class="grid grid-cols-2 gap-3 mb-10" style="opacity: 1; transform: none;">
+                    @foreach (var fe in @Model.Features)
+                    {
+
+
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                                 style="background: rgba(245, 158, 11, 0.15);">
+                                @Html.Raw(fe.IconUrl)
+                            </div>
+                            <span
+                                style="font-family: Inter, sans-serif; font-size: 0.82rem; color: rgb(192, 192, 192); font-weight: 500;">@fe.Title</span>
+                        </div>
+                    }
+                </div>
+                <div class="flex flex-wrap gap-4" style="opacity: 1; transform: none;">
+                   
+
+                    @if (Model.HeaderButton != null)
+                    {
+                        foreach (var item in Model.HeaderButton)
+                        {
+                            
+                            if (!item.Url.Contains("#contact")) 
+                               
+                            
+                            {
+                                <a href="@item.Url"
+                                   class="group flex items-center gap-3 px-7 py-4 rounded-xl transition-all duration-300 hover:scale-105 active:scale-100"
+                                   style="background: linear-gradient(135deg, rgb(245, 158, 11), rgb(217, 119, 6));
+                      color: rgb(0, 0, 0);
+                      font-family: Inter, sans-serif;
+                      font-weight: 700;
+                      font-size: 0.9rem;
+                      letter-spacing: 0.01em;
+                      box-shadow: rgba(245, 158, 11, 0.25) 0px 0px 32px,
+                                  rgba(0, 0, 0, 0.4) 0px 4px 16px;">
+
+                                    @Html.Raw(item.IconUrl)
+                                    @item.Title
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.Url"
+                                   class="group flex items-center gap-3 px-7 py-4 rounded-xl "
+                                   style="background: rgba(255, 255, 255, 0.05);
+                      border: 1px solid rgba(255, 255, 255, 0.15);
+                      color: rgb(245, 245, 245);
+                      font-family: Inter, sans-serif;
+                      font-weight: 600;
+                      font-size: 0.9rem;
+                      backdrop-filter: blur(8px);">
+
+                                    @Html.Raw(item.IconUrl)
+                                    @item.Title
+                                </a>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+            <div class="relative hidden lg:block animate" data-direction="left">
+                <div class="relative rounded-2xl overflow-hidden "
+                     style="border: 1px solid rgba(245, 158, 11, 0.15); box-shadow: rgba(0, 0, 0, 0.6) 0px 32px 64px, rgba(245, 158, 11, 0.08) 0px 0px 0px 1px;">
+                    <img src="@(ViewBag.ImageUrl + @Model.Header.ImageUrl)"
+                         alt="Professional audio stage performer" class="w-full h-[480px] object-cover"
+                         style="opacity: 0.85;" fetchpriority="high">
+                    <div class="absolute inset-0"
+                         style="background: linear-gradient(to top, rgba(11, 11, 11, 0.9) 0%, transparent 50%);"></div>
+                    <div class="absolute bottom-6 left-6 right-6 p-5 rounded-xl"
+                         style="background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(245, 158, 11, 0.2);">
+                        <div
+                            style="font-family: Rajdhani, sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; color: rgb(245, 158, 11); font-weight: 600; margin-bottom: 12px;">
+                            SƏS DALĞASI — REAL-TIME MONITOR
+                        </div>
+                        <div class="flex items-end gap-[3px] h-16 opacity-30 animasiya-header">
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 27.7848px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 36.543px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 34.8135px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 39.589px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 35.5209px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 24.3311px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 28.928px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 27.0359px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 32.3373px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 26.3972px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 23.2435px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 6.00773px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 0.26691px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 19.8284px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 11.4472px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 27.2389px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 38.0571px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 25.5941px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 33.0343px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 29.4989px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 35.1499px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 30.1115px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 35.1162px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 35.019px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 23.321px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 14.0448px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 6.79736px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 15.6281px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 23.7274px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 24.1718px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 24.4625px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 26.7304px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 23.0503px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 19.891px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 29.0078px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 37.6332px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 44.9106px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 40.4359px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 31.6228px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 21.248px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 10.1081px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 10.1739px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 22.3288px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 19.1503px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 18.8169px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: linear-gradient(to top, rgb(245, 158, 11), rgb(251, 191, 36)); height: 17.2784px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 14.5797px;"></div>
+                            <div class="rounded-full flex-shrink-0"
+                                 style="width: 3px; background: rgba(245, 158, 11, 0.4); height: 10.2021px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-4 -right-4 px-4 py-3 rounded-xl"
+                     style="background: rgba(15, 15, 15, 0.9); border: 1px solid rgba(245, 158, 11, 0.3); backdrop-filter: blur(12px); box-shadow: rgba(0, 0, 0, 0.5) 0px 16px 32px; transform: translateY(-4.87549px);">
+                    <div
+                        style="font-family: Rajdhani, sans-serif; font-size: 1.6rem; font-weight: 700; color: rgb(245, 158, 11); line-height: 1;">
+                        @(int.TryParse(Model.TopValue.Title, out int numberTop)
+                            ? numberTop >= 100
+                                ? $"{(numberTop / 100) * 100}+"
+                                : numberTop >= 50
+                                    ? "50+"
+                                    : numberTop >= 20
+                                        ? "20+"
+                                        : numberTop >= 10
+                                            ? "10+"
+                                            : numberTop >= 5
+                                                ? "5+"
+                                                : Model.TopValue.Title
+                            : Model.TopValue.Title)
+                    </div>
+                    <div
+                        style="font-family: Inter, sans-serif; font-size: 0.7rem; color: rgb(138, 138, 138); font-weight: 500; margin-top: 2px;">
+                        @Model.TopValue.Value
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pb-12" style="opacity: 1; transform: none;">
+            @foreach (var value in @Model.Values)
+            {
+                <div class="text-center py-6 px-4 rounded-xl relative overflow-hidden"
+                     style="background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.07);">
+                    <div
+                        style="font-family: Rajdhani, sans-serif; font-size: 2.2rem; font-weight: 700; color: rgb(245, 158, 11); line-height: 1;">
+                        @(
+                        int.TryParse(value.Title, out int number)
+                            ? number >= 100
+                                ? $"{(number / 100) * 100}+"
+                                : number >= 50
+                                    ? "50+"
+                                    : number >= 20
+                                        ? "20+"
+                                        : number >= 10
+                                            ? "10+"
+                                            : number >= 5
+                                                ? "5+"
+                                                : value.Title
+                            : value.Title
+                        )
+                    </div>
+                    <div
+                        style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(138, 138, 138); font-weight: 500; margin-top: 6px;">
+                        @value.Value
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-px"
+                         style="background: linear-gradient(to right, transparent, rgba(245, 158, 11, 0.5), transparent);"></div>
+                </div>
+            }
+
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+        <div class="flex flex-col items-center gap-2" style="transform: translateY(7.73951px);"><span
+                style="font-family: Inter, sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; color: rgb(85, 85, 85); font-weight: 500;">AŞAĞI SÜRÜŞDÜRİN</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-chevron-down" style="color: rgb(85, 85, 85);">
+                <path d="m6 9 6 6 6-6"></path>
+            </svg>
+        </div>
+    </div>
+</section>
+@* <section id="products" class="py-28" style="background: rgb(11, 11, 11);"> *@
+@*     <div class="max-w-7xl mx-auto px-6 lg:px-8"> *@
+@*         <div class="text-center mb-16" style="opacity: 1; transform: translateY(20px);"> *@
+@*             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" *@
+@*                  style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span *@
+@*                     style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">MƏHSULLARIMIZ</span> *@
+@*             </div> *@
+@*             <h2 style="font-family: Rajdhani, sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: rgb(255, 255, 255); margin-bottom: 16px; line-height: 1.1;"> *@
+@*                 Premium Audio <span style="color: rgb(245, 158, 11);">Avadanlıqlar</span></h2> *@
+@*             <p style="font-family: Inter, sans-serif; font-size: 1rem; color: rgb(122, 122, 122); max-width: 520px; margin: 0px auto; line-height: 1.7;"> *@
+@*                 Dünya brend liderləri tərəfindən istehsal edilmiş professional audio avadanlıqları birbaşa sizdənəldə *@
+@*                 edin</p></div> *@
+@*         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> *@
+@*             <div class="group relative rounded-2xl overflow-hidden cursor-pointer" *@
+@*                  style="background: rgb(17, 17, 17); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 16px; transform: translateY(30px); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 1;"> *@
+@*                 <div class="relative h-52 overflow-hidden"><img *@
+@*                         src="Premium%20Corporate%20Landing%20Page_files/photo-1478737270239-2f02b77fc618.avif" *@
+@*                         alt="Shure SM58 Vokal Mikrofon" *@
+@*                         class="w-full h-full object-cover transition-transform duration-700" *@
+@*                         style="transform: scale(1); opacity: 0.75;"> *@
+@*                     <div class="absolute inset-0" *@
+@*                          style="background: linear-gradient(rgba(11, 11, 11, 0.3) 0%, rgba(11, 11, 11, 0.6) 100%);"></div> *@
+@*                     <div class="absolute top-3 left-3 px-3 py-1 rounded-full" *@
+@*                          style="color: rgb(245, 158, 11); font-family: Inter, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;"> *@
+@*                         Bestseller *@
+@*                     </div> *@
+@*                     <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg" *@
+@*                          style="background: rgba(11, 11, 11, 0.7); backdrop-filter: blur(8px);"><span *@
+@*                             style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(138, 138, 138); font-weight: 500;">Mikrofon Sistemləri</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="p-5"> *@
+@*                     <div class="flex items-center gap-2 mb-3"> *@
+@*                         <div class="flex items-center gap-1"> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="transparent" stroke="#555" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                         </div> *@
+@*                         <span style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138);">4.9 (124)</span> *@
+@*                     </div> *@
+@*                     <h3 style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(245, 245, 245); margin-bottom: 8px; line-height: 1.3;"> *@
+@*                         Shure SM58 Vokal Mikrofon</h3> *@
+@*                     <p style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(122, 122, 122); line-height: 1.6; margin-bottom: 16px;"> *@
+@*                         Professional vokal mikrofonu, dinamik capsule, kardioidal pattern. Səhnə performansları *@
+@*                         üçünsənaye standartı.</p> *@
+@*                     <div class="flex items-center justify-between pt-4" *@
+@*                          style="border-top: 1px solid rgba(255, 255, 255, 0.06);"> *@
+@*                         <div *@
+@*                             style="font-family: Rajdhani, sans-serif; font-size: 1.3rem; font-weight: 700; color: rgb(245, 158, 11);"> *@
+@*                             ₼ 280 *@
+@*                         </div> *@
+@*                         <button *@
+@*                             class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:gap-3" *@
+@*                             style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138); font-family: Inter, sans-serif; font-size: 0.78rem; font-weight: 600; transition: 0.25s;"> *@
+@*                             Ətraflı Bax *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" *@
+@*                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-arrow-right"> *@
+@*                                 <path d="M5 12h14"></path> *@
+@*                                 <path d="m12 5 7 7-7 7"></path> *@
+@*                             </svg> *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-300" *@
+@*                      style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div> *@
+@*             </div> *@
+@*             <div class="group relative rounded-2xl overflow-hidden cursor-pointer" *@
+@*                  style="background: rgb(17, 17, 17); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 16px; transform: translateY(30px); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 1;"> *@
+@*                 <div class="relative h-52 overflow-hidden"><img *@
+@*                         src="Premium%20Corporate%20Landing%20Page_files/photo-1549046701-6bd11cf71796.avif" *@
+@*                         alt="QSC K12.2 Aktiv Kolon" class="w-full h-full object-cover transition-transform duration-700" *@
+@*                         style="transform: scale(1); opacity: 0.75;"> *@
+@*                     <div class="absolute inset-0" *@
+@*                          style="background: linear-gradient(rgba(11, 11, 11, 0.3) 0%, rgba(11, 11, 11, 0.6) 100%);"></div> *@
+@*                     <div class="absolute top-3 left-3 px-3 py-1 rounded-full" *@
+@*                          style="color: rgb(167, 139, 250); font-family: Inter, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;"> *@
+@*                         Premium *@
+@*                     </div> *@
+@*                     <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg" *@
+@*                          style="background: rgba(11, 11, 11, 0.7); backdrop-filter: blur(8px);"><span *@
+@*                             style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(138, 138, 138); font-weight: 500;">Dinamik və Kolonlar</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="p-5"> *@
+@*                     <div class="flex items-center gap-2 mb-3"> *@
+@*                         <div class="flex items-center gap-1"> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="transparent" stroke="#555" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                         </div> *@
+@*                         <span style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138);">4.8 (89)</span> *@
+@*                     </div> *@
+@*                     <h3 style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(245, 245, 245); margin-bottom: 8px; line-height: 1.3;"> *@
+@*                         QSC K12.2 Aktiv Kolon</h3> *@
+@*                     <p style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(122, 122, 122); line-height: 1.6; margin-bottom: 16px;"> *@
+@*                         2000W güc, 12" woofer, DSP idarəetməli. Professional tədbirlər üçün tam spektr audio.</p> *@
+@*                     <div class="flex items-center justify-between pt-4" *@
+@*                          style="border-top: 1px solid rgba(255, 255, 255, 0.06);"> *@
+@*                         <div *@
+@*                             style="font-family: Rajdhani, sans-serif; font-size: 1.3rem; font-weight: 700; color: rgb(245, 158, 11);"> *@
+@*                             ₼ 1,850 *@
+@*                         </div> *@
+@*                         <button *@
+@*                             class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:gap-3" *@
+@*                             style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138); font-family: Inter, sans-serif; font-size: 0.78rem; font-weight: 600; transition: 0.25s;"> *@
+@*                             Ətraflı Bax *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" *@
+@*                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-arrow-right"> *@
+@*                                 <path d="M5 12h14"></path> *@
+@*                                 <path d="m12 5 7 7-7 7"></path> *@
+@*                             </svg> *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-300" *@
+@*                      style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div> *@
+@*             </div> *@
+@*             <div class="group relative rounded-2xl overflow-hidden cursor-pointer" *@
+@*                  style="background: rgb(17, 17, 17); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 16px; transform: translateY(30px); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 1;"> *@
+@*                 <div class="relative h-52 overflow-hidden"><img *@
+@*                         src="Premium%20Corporate%20Landing%20Page_files/photo-1558620013-a08999547a36.avif" *@
+@*                         alt="Crown XLS 2502 Amplifier" *@
+@*                         class="w-full h-full object-cover transition-transform duration-700" *@
+@*                         style="transform: scale(1); opacity: 0.75;"> *@
+@*                     <div class="absolute inset-0" *@
+@*                          style="background: linear-gradient(rgba(11, 11, 11, 0.3) 0%, rgba(11, 11, 11, 0.6) 100%);"></div> *@
+@*                     <div class="absolute top-3 left-3 px-3 py-1 rounded-full" *@
+@*                          style="color: rgb(52, 211, 153); font-family: Inter, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;"> *@
+@*                         Top Rated *@
+@*                     </div> *@
+@*                     <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg" *@
+@*                          style="background: rgba(11, 11, 11, 0.7); backdrop-filter: blur(8px);"><span *@
+@*                             style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(138, 138, 138); font-weight: 500;">Gücləndiricilər</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="p-5"> *@
+@*                     <div class="flex items-center gap-2 mb-3"> *@
+@*                         <div class="flex items-center gap-1"> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="transparent" stroke="#555" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                         </div> *@
+@*                         <span style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138);">4.9 (67)</span> *@
+@*                     </div> *@
+@*                     <h3 style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(245, 245, 245); margin-bottom: 8px; line-height: 1.3;"> *@
+@*                         Crown XLS 2502 Amplifier</h3> *@
+@*                     <p style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(122, 122, 122); line-height: 1.6; margin-bottom: 16px;"> *@
+@*                         2500W stereo güc gücləndirici. Band Manager DSP, PFC Power Supply, etibarlı *@
+@*                         professionalaudio.</p> *@
+@*                     <div class="flex items-center justify-between pt-4" *@
+@*                          style="border-top: 1px solid rgba(255, 255, 255, 0.06);"> *@
+@*                         <div *@
+@*                             style="font-family: Rajdhani, sans-serif; font-size: 1.3rem; font-weight: 700; color: rgb(245, 158, 11);"> *@
+@*                             ₼ 920 *@
+@*                         </div> *@
+@*                         <button *@
+@*                             class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:gap-3" *@
+@*                             style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138); font-family: Inter, sans-serif; font-size: 0.78rem; font-weight: 600; transition: 0.25s;"> *@
+@*                             Ətraflı Bax *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" *@
+@*                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-arrow-right"> *@
+@*                                 <path d="M5 12h14"></path> *@
+@*                                 <path d="m12 5 7 7-7 7"></path> *@
+@*                             </svg> *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-300" *@
+@*                      style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div> *@
+@*             </div> *@
+@*             <div class="group relative rounded-2xl overflow-hidden cursor-pointer" *@
+@*                  style="background: rgb(17, 17, 17); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 16px; transform: translateY(30px); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 1;"> *@
+@*                 <div class="relative h-52 overflow-hidden"><img *@
+@*                         src="Premium%20Corporate%20Landing%20Page_files/photo-1515175192010-cf3250992719.avif" *@
+@*                         alt="Yamaha MG16XU Audio Mixer" *@
+@*                         class="w-full h-full object-cover transition-transform duration-700" *@
+@*                         style="transform: scale(1); opacity: 0.75;"> *@
+@*                     <div class="absolute inset-0" *@
+@*                          style="background: linear-gradient(rgba(11, 11, 11, 0.3) 0%, rgba(11, 11, 11, 0.6) 100%);"></div> *@
+@*                     <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg" *@
+@*                          style="background: rgba(11, 11, 11, 0.7); backdrop-filter: blur(8px);"><span *@
+@*                             style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(138, 138, 138); font-weight: 500;">Audio Mixer</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="p-5"> *@
+@*                     <div class="flex items-center gap-2 mb-3"> *@
+@*                         <div class="flex items-center gap-1"> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="transparent" stroke="#555" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                         </div> *@
+@*                         <span style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138);">4.7 (53)</span> *@
+@*                     </div> *@
+@*                     <h3 style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(245, 245, 245); margin-bottom: 8px; line-height: 1.3;"> *@
+@*                         Yamaha MG16XU Audio Mixer</h3> *@
+@*                     <p style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(122, 122, 122); line-height: 1.6; margin-bottom: 16px;"> *@
+@*                         16 kanal, built-in efektlər, USB audio interfeys. Studio-grade preamplar ilə.</p> *@
+@*                     <div class="flex items-center justify-between pt-4" *@
+@*                          style="border-top: 1px solid rgba(255, 255, 255, 0.06);"> *@
+@*                         <div *@
+@*                             style="font-family: Rajdhani, sans-serif; font-size: 1.3rem; font-weight: 700; color: rgb(245, 158, 11);"> *@
+@*                             ₼ 1,240 *@
+@*                         </div> *@
+@*                         <button *@
+@*                             class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:gap-3" *@
+@*                             style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138); font-family: Inter, sans-serif; font-size: 0.78rem; font-weight: 600; transition: 0.25s;"> *@
+@*                             Ətraflı Bax *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" *@
+@*                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-arrow-right"> *@
+@*                                 <path d="M5 12h14"></path> *@
+@*                                 <path d="m12 5 7 7-7 7"></path> *@
+@*                             </svg> *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-300" *@
+@*                      style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div> *@
+@*             </div> *@
+@*             <div class="group relative rounded-2xl overflow-hidden cursor-pointer" *@
+@*                  style="background: rgb(17, 17, 17); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 16px; transform: translateY(30px); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 1;"> *@
+@*                 <div class="relative h-52 overflow-hidden"><img *@
+@*                         src="Premium%20Corporate%20Landing%20Page_files/photo-1590602847861-f357a9332bbc.avif" *@
+@*                         alt="Sennheiser EW 300 G4 Sistem" *@
+@*                         class="w-full h-full object-cover transition-transform duration-700" *@
+@*                         style="transform: scale(1); opacity: 0.75;"> *@
+@*                     <div class="absolute inset-0" *@
+@*                          style="background: linear-gradient(rgba(11, 11, 11, 0.3) 0%, rgba(11, 11, 11, 0.6) 100%);"></div> *@
+@*                     <div class="absolute top-3 left-3 px-3 py-1 rounded-full" *@
+@*                          style="color: rgb(96, 165, 250); font-family: Inter, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;"> *@
+@*                         Yeni *@
+@*                     </div> *@
+@*                     <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg" *@
+@*                          style="background: rgba(11, 11, 11, 0.7); backdrop-filter: blur(8px);"><span *@
+@*                             style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(138, 138, 138); font-weight: 500;">Kablosuz Mikrofon</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="p-5"> *@
+@*                     <div class="flex items-center gap-2 mb-3"> *@
+@*                         <div class="flex items-center gap-1"> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="transparent" stroke="#555" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                         </div> *@
+@*                         <span style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138);">4.8 (41)</span> *@
+@*                     </div> *@
+@*                     <h3 style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(245, 245, 245); margin-bottom: 8px; line-height: 1.3;"> *@
+@*                         Sennheiser EW 300 G4 Sistem</h3> *@
+@*                     <p style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(122, 122, 122); line-height: 1.6; margin-bottom: 16px;"> *@
+@*                         Professional kablosuz mikrofon sistemi. 75 MHz band, 1680 kanalın seçimi, *@
+@*                         rechargeablebatareyalar.</p> *@
+@*                     <div class="flex items-center justify-between pt-4" *@
+@*                          style="border-top: 1px solid rgba(255, 255, 255, 0.06);"> *@
+@*                         <div *@
+@*                             style="font-family: Rajdhani, sans-serif; font-size: 1.3rem; font-weight: 700; color: rgb(245, 158, 11);"> *@
+@*                             ₼ 1,650 *@
+@*                         </div> *@
+@*                         <button *@
+@*                             class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:gap-3" *@
+@*                             style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138); font-family: Inter, sans-serif; font-size: 0.78rem; font-weight: 600; transition: 0.25s;"> *@
+@*                             Ətraflı Bax *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" *@
+@*                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-arrow-right"> *@
+@*                                 <path d="M5 12h14"></path> *@
+@*                                 <path d="m12 5 7 7-7 7"></path> *@
+@*                             </svg> *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-300" *@
+@*                      style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div> *@
+@*             </div> *@
+@*             <div class="group relative rounded-2xl overflow-hidden cursor-pointer" *@
+@*                  style="background: rgb(17, 17, 17); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 16px; transform: translateY(30px); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 1;"> *@
+@*                 <div class="relative h-52 overflow-hidden"><img *@
+@*                         src="Premium%20Corporate%20Landing%20Page_files/photo-1531651008558-ed1740375b39.avif" *@
+@*                         alt="Beyerdynamic MPC 65 Konfrans" *@
+@*                         class="w-full h-full object-cover transition-transform duration-700" *@
+@*                         style="transform: scale(1); opacity: 0.75;"> *@
+@*                     <div class="absolute inset-0" *@
+@*                          style="background: linear-gradient(rgba(11, 11, 11, 0.3) 0%, rgba(11, 11, 11, 0.6) 100%);"></div> *@
+@*                     <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg" *@
+@*                          style="background: rgba(11, 11, 11, 0.7); backdrop-filter: blur(8px);"><span *@
+@*                             style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(138, 138, 138); font-weight: 500;">Konfrans Sistemləri</span> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="p-5"> *@
+@*                     <div class="flex items-center gap-2 mb-3"> *@
+@*                         <div class="flex items-center gap-1"> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" *@
+@*                                  fill="transparent" stroke="#555" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-star"> *@
+@*                                 <path *@
+@*                                     d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path> *@
+@*                             </svg> *@
+@*                         </div> *@
+@*                         <span style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138);">4.6 (38)</span> *@
+@*                     </div> *@
+@*                     <h3 style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(245, 245, 245); margin-bottom: 8px; line-height: 1.3;"> *@
+@*                         Beyerdynamic MPC 65 Konfrans</h3> *@
+@*                     <p style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(122, 122, 122); line-height: 1.6; margin-bottom: 16px;"> *@
+@*                         Konfrans otaqları üçün gooseneck mikrofon. LED göstəricili, mute düyməsi, crystal clearsəs.</p> *@
+@*                     <div class="flex items-center justify-between pt-4" *@
+@*                          style="border-top: 1px solid rgba(255, 255, 255, 0.06);"> *@
+@*                         <div *@
+@*                             style="font-family: Rajdhani, sans-serif; font-size: 1.3rem; font-weight: 700; color: rgb(245, 158, 11);"> *@
+@*                             ₼ 480 *@
+@*                         </div> *@
+@*                         <button *@
+@*                             class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:gap-3" *@
+@*                             style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138); font-family: Inter, sans-serif; font-size: 0.78rem; font-weight: 600; transition: 0.25s;"> *@
+@*                             Ətraflı Bax *@
+@*                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" *@
+@*                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" *@
+@*                                  stroke-linejoin="round" class="lucide lucide-arrow-right"> *@
+@*                                 <path d="M5 12h14"></path> *@
+@*                                 <path d="m12 5 7 7-7 7"></path> *@
+@*                             </svg> *@
+@*                         </button> *@
+@*                     </div> *@
+@*                 </div> *@
+@*                 <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-300" *@
+@*                      style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="text-center mt-14" style="opacity: 1; transform: translateY(20px);"><a href="#categories" *@
+@*                                                                                            class="inline-flex items-center gap-3 px-8 py-4 rounded-xl transition-all duration-300 hover:scale-105" *@
+@*                                                                                            style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(245, 158, 11, 0.25); color: rgb(245, 158, 11); font-family: Inter, sans-serif; font-weight: 600; font-size: 0.9rem;">BütünMəhsullara *@
+@*                 Bax *@
+@*                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" *@
+@*                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" *@
+@*                      class="lucide lucide-arrow-right"> *@
+@*                     <path d="M5 12h14"></path> *@
+@*                     <path d="m12 5 7 7-7 7"></path> *@
+@*                 </svg> *@
+@*             </a></div> *@
+@*     </div> *@
+@* </section> *@
+<section id="categories" class="py-28" style="background: rgb(13, 13, 13);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16" style="opacity: 1;" >
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 "
+                 style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span
+                    style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">@Model.CategoryInfo.Title</span>
+            </div>
+            @Html.Raw(@Model.CategoryInfo.Content)
+            <p style="font-family: Inter, sans-serif; font-size: 1rem; color: rgb(122, 122, 122); max-width: 480px; margin: 0px auto; line-height: 1.7;">
+                @Model.CategoryInfo.Description  </p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            @foreach (var category in @Model.Categories)
+            {
+                <div class="group relative p-6 rounded-2xl cursor-pointer overflow-hidden"
+                     style="background: rgb(15, 15, 15); border: 1px solid rgba(255, 255, 255, 0.06); transform: translateY(24px); 
+                     transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: none; opacity: 1;">
+                    <div class="absolute inset-0 opacity-1 group-hover:opacity-100 transition-opacity duration-500"
+                         style="background: radial-gradient(at 20% 20%, rgba(245, 158, 11, 0.024) 0%, transparent 60%);"></div>
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 transition-all duration-300"
+                         style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);">
+                        @Html.Raw(@category.İconUrl)
+                    </div>
+                    <div class="absolute top-0 left-0 w-px h-full transition-opacity duration-300"
+                         style="background: linear-gradient(transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div>
+                    <div class="flex items-start justify-between mb-2">
+                        <h3
+                            style="font-family: Rajdhani, sans-serif; font-size: 1.1rem; font-weight: 700; color: rgb(235, 235, 235); line-height: 1.2;">
+                            @category.Name</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-arrow-right"
+                             style="color: rgb(245, 158, 11); opacity: 1; transform: translate(-4px); transition: 0.25s; flex-shrink: 0; margin-top: 2px;">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </div>
+                    <p style="font-family: Inter, sans-serif; font-size: 0.8rem; color: rgb(106, 106, 106); line-height: 1.6; margin-bottom: 16px;">
+                        @category.Description</p>
+                    <div class="inline-flex px-3 py-1 rounded-full transition-all duration-300"
+                         style="background: rgba(255, 255, 255, 0.04); color: rgb(90, 90, 90); font-family: Inter, sans-serif; font-size: 0.7rem; font-weight: 600;">
+                        @category.Count məhsul
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section id="services" class="py-28 relative overflow-hidden" style="background: rgb(11, 11, 11);">
+    <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full"
+             style="background: radial-gradient(circle, rgba(245, 158, 11, 0.04) 0%, transparent 70%);"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+            <div style="opacity: 1;">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                     style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span
+                        style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">@Model.WhyChoose.Title</span>
+                </div>
+                @Html.Raw(@Model.WhyChoose.Content)
+                <p style="font-family: Inter, sans-serif; font-size: 1rem; color: rgb(122, 122, 122); line-height: 1.75;">@Model.WhyChoose.Description </p>
+                <div class="mt-10 p-6 rounded-2xl"
+                     style="background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.15);">
+                    <div class="flex items-end gap-3 mb-2 title-data"><span>@Model.WhyChoose.Voice%</span>
+                        <span
+                            style="font-family: Inter, sans-serif; font-size: 0.85rem; color: rgb(138, 138, 138); padding-bottom: 8px; font-weight: 500;">müştəri məmnuniyyəti</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden"
+                         style="background: rgba(255, 255, 255, 0.06);">
+                        <div class="h-full rounded-full progress" data-width="@Model.WhyChoose.Voice"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                @foreach (var services in @Model.ServicesList)
+                {
+                    <div class="relative p-5 rounded-xl overflow-hidden cursor-default"
+                         style="background: rgb(14, 14, 14); border: 1px solid rgba(255, 255, 255, 0.05); transform: translateY(20px); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: none; opacity: 1;">
+                        <div class="absolute top-0 left-4 right-4 h-px transition-opacity duration-300"
+                             style="background: linear-gradient(to right, transparent, rgb(245, 158, 11), transparent); opacity: 1;"></div>
+                        <div
+                            class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-all duration-300"
+                            style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);">
+                            @Html.Raw(services.IconUrl)
+                        </div>
+                        <h3 style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(229, 229, 229); margin-bottom: 6px; line-height: 1.3;">
+                            @services.Title</h3>
+                        <p style="font-family: Inter, sans-serif; font-size: 0.76rem; color: rgb(90, 90, 90); line-height: 1.6;">
+                            @services.Description</p>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>
+<section id="about" class="py-28 relative overflow-hidden" style="background: rgb(13, 13, 13);">
+    <div class="absolute right-0 top-0 w-[600px] h-full opacity-30"
+         style="background: radial-gradient(at right center, rgba(245, 158, 11, 0.04) 0%, transparent 60%);"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative" style="opacity: 1;">
+                <div class="relative rounded-2xl overflow-hidden"
+                     style="border: 1px solid rgba(245, 158, 11, 0.12); box-shadow: rgba(0, 0, 0, 0.5) 0px 32px 64px;">
+                    <img src="@(ViewBag.ImageUrl + Model.About.ImageUrl)"
+                         alt="Professional audio installation" class="w-full h-[480px] object-cover"
+                         style="opacity: 0.8;" fetchpriority="high">
+                    <div class="absolute inset-0"
+                         style="background: linear-gradient(135deg, rgba(11, 11, 11, 0.5) 0%, rgba(11, 11, 11, 0.2) 100%);"></div>
+                </div>
+                <div class="absolute -bottom-8 -right-8 p-5 rounded-2xl"
+                     style="background: rgba(15, 15, 15, 0.95); border: 1px solid rgba(245, 158, 11, 0.25); backdrop-filter: blur(16px); box-shadow: rgba(0, 0, 0, 0.6) 0px 20px 40px; opacity: 1; transform: translateY(20px);">
+                    <div
+                        style="font-family: Rajdhani, sans-serif; font-size: 2rem; font-weight: 700; color: rgb(245, 158, 11); line-height: 1;">
+                        15+
+                    </div>
+                    <div
+                        style="font-family: Inter, sans-serif; font-size: 0.72rem; color: rgb(138, 138, 138); font-weight: 500; margin-top: 4px;">
+                        il təcrübə
+                    </div>
+                    <div class="mt-3 pt-3 flex flex-col gap-1.5"
+                         style="border-top: 1px solid rgba(255, 255, 255, 0.06);">
+                        <div
+                            style="font-family: Rajdhani, sans-serif; font-size: 0.75rem; color: rgb(90, 90, 90); font-weight: 600; letter-spacing: 0.06em;">
+                            ✦ Shure
+                        </div>
+                        <div
+                            style="font-family: Rajdhani, sans-serif; font-size: 0.75rem; color: rgb(90, 90, 90); font-weight: 600; letter-spacing: 0.06em;">
+                            ✦ QSC
+                        </div>
+                        <div
+                            style="font-family: Rajdhani, sans-serif; font-size: 0.75rem; color: rgb(90, 90, 90); font-weight: 600; letter-spacing: 0.06em;">
+                            ✦ Yamaha
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="opacity: 1; ">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                     style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span
+                        style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">@Model.About.Title</span>
+                </div>
+                @Html.Raw(Model.About.Content)
+                @Html.Raw(Model.About.Description)
+
+                <div class="flex flex-col gap-4 mb-10">
+                    @foreach (var services in Model.Statistics)
+                    {
+                        <div class="flex items-start gap-3" style="opacity: 1; transform: translateX(20px);">
+                            @Html.Raw(services.Value)
+                            <span
+                                style="font-family: Inter, sans-serif; font-size: 0.875rem; color: rgb(160, 160, 160); line-height: 1.5;">@services.Title</span>
+                        </div>
+                    }
+
+
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    @foreach (var aboutvalue in Model.AboutValue)
+                    {
+                        <div class="text-center p-4 rounded-xl"
+                             style="background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.12);">
+                            <div
+                                style="font-family: Rajdhani, sans-serif; font-size: 1.6rem; font-weight: 700; color: rgb(245, 158, 11); line-height: 1;">
+                                @(
+                                int.TryParse(aboutvalue.Title, out int numberAbout)
+                                    ? numberAbout >= 100
+                                        ? $"{(numberAbout / 100) * 100}+"
+                                        : numberAbout >= 50
+                                            ? "50+"
+                                            : numberAbout >= 20
+                                                ? "20+"
+                                                : numberAbout >= 10
+                                                    ? "10+"
+                                                    : numberAbout >= 5
+                                                        ? "5+"
+                                                        : aboutvalue.Title
+                                    : aboutvalue.Title)
+                            </div>
+                            <div
+                                style="font-family: Inter, sans-serif; font-size: 0.7rem; color: rgb(106, 106, 106); font-weight: 500; margin-top: 4px;">
+                                @aboutvalue.Value
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="partners" class="py-24 overflow-hidden" style="background: rgb(11, 11, 11);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-14" style="opacity: 1; transform: translateY(20px);">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                 style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span
+                    style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">BRENDLƏR VƏ PARTNYORLAR</span>
+            </div>
+            <h2 style="font-family: Rajdhani, sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: rgb(255, 255, 255); margin-bottom: 14px; line-height: 1.1;">
+                Dünya <span style="color: rgb(245, 158, 11);">Liderlərinin</span> Distribütoru</h2>
+            <p style="font-family: Inter, sans-serif; font-size: 0.95rem; color: rgb(122, 122, 122); max-width: 480px; margin: 0px auto; line-height: 1.7;">
+                Dünyanın ən etibarlı audio brendlərinin rəsmi nümayəndəsi kimi sizi keyfiyyətli məhsullarla
+                tanışedirik</p></div>
+    </div>
+    <div class="relative">
+        <div class="absolute left-0 top-0 bottom-0 w-24 z-10"
+             style="background: linear-gradient(to right, rgb(11, 11, 11), transparent);"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-24 z-10"
+             style="background: linear-gradient(to left, rgb(11, 11, 11), transparent);"></div>
+        <div class="flex gap-4" style="width: max-content; transform: translateX(-26.41%);">
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SHURE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">QSC
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Amplifiers &amp; DSP
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">YAMAHA
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Pro Audio
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SENNHEISER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">CROWN
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Power Amplifiers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">JBL PRO
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Speakers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BOSE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Professional
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">DBTECH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Systems
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BEHRINGER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Equipment
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">ALLEN&amp;HEATH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Mixers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SHURE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">QSC
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Amplifiers &amp; DSP
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">YAMAHA
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Pro Audio
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SENNHEISER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">CROWN
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Power Amplifiers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">JBL PRO
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Speakers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BOSE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Professional
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">DBTECH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Systems
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BEHRINGER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Equipment
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">ALLEN&amp;HEATH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Mixers
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="relative mt-4">
+        <div class="absolute left-0 top-0 bottom-0 w-24 z-10"
+             style="background: linear-gradient(to right, rgb(11, 11, 11), transparent);"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-24 z-10"
+             style="background: linear-gradient(to left, rgb(11, 11, 11), transparent);"></div>
+        <div class="flex gap-4" style="width: max-content; transform: translateX(-13.0771%);">
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SHURE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">QSC
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Amplifiers &amp; DSP
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">YAMAHA
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Pro Audio
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SENNHEISER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">CROWN
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Power Amplifiers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">JBL PRO
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Speakers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BOSE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Professional
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">DBTECH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Systems
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BEHRINGER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Equipment
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">ALLEN&amp;HEATH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Mixers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SHURE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">QSC
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Amplifiers &amp; DSP
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">YAMAHA
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Pro Audio
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">SENNHEISER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Microphones
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">CROWN
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Power Amplifiers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">JBL PRO
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Speakers
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BOSE
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Professional
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">DBTECH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Systems
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">BEHRINGER
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Audio Equipment
+                </div>
+            </div>
+            <div
+                class="group flex flex-col items-center justify-center px-8 py-5 rounded-xl flex-shrink-0 cursor-default transition-all duration-300 hover:scale-105"
+                style="background: rgb(20, 20, 20); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 160px;">
+                <div
+                    style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.08em; transition: color 0.3s;"
+                    class="group-hover:text-amber-400">ALLEN&amp;HEATH
+                </div>
+                <div
+                    style="font-family: Inter, sans-serif; font-size: 0.65rem; color: rgb(58, 58, 58); font-weight: 500; margin-top: 3px; letter-spacing: 0.05em;">
+                    Mixers
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-28 relative overflow-hidden" style="background: rgb(13, 13, 13);">
+    <div class="absolute inset-0 opacity-40"
+         style="background: radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.03) 0%, transparent 60%);"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16" style="opacity: 1; transform: translateY(20px);">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                 style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span
+                    style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">MÜŞTƏRİ RƏYLƏRI</span>
+            </div>
+            <h2 style="font-family: Rajdhani, sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: rgb(255, 255, 255); line-height: 1.1;">
+                Müştərilərimiz <span style="color: rgb(245, 158, 11);">Nə Deyir?</span></h2></div>
+        <div class="max-w-3xl mx-auto">
+            <div class="relative">
+                <div class="relative p-8 rounded-2xl"
+                     style="background: rgb(15, 15, 15); border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: rgba(0, 0, 0, 0.5) 0px 32px 64px; opacity: 1; transform: none;">
+                    <div class="absolute top-6 right-6 opacity-20">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-quote" style="color: rgb(245, 158, 11);">
+                            <path
+                                d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+                            <path
+                                d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div class="h-px mb-8"
+                         style="background: linear-gradient(to right, rgb(245, 158, 11), transparent);"></div>
+                    <div class="flex gap-1 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="#F59E0B" stroke="none" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" class="lucide lucide-star">
+                            <path
+                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="#F59E0B" stroke="none" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" class="lucide lucide-star">
+                            <path
+                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="#F59E0B" stroke="none" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" class="lucide lucide-star">
+                            <path
+                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="#F59E0B" stroke="none" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" class="lucide lucide-star">
+                            <path
+                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="#F59E0B" stroke="none" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" class="lucide lucide-star">
+                            <path
+                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                    </div>
+                    <p style="font-family: Inter, sans-serif; font-size: 1.05rem; color: rgb(192, 192, 192); line-height: 1.8; font-weight: 400; margin-bottom: 28px; font-style: italic;">
+                        "AparturaAZ ilə iş çox peşəkar oldu. Otelimizin konfrans zalı üçün aldığımızaudio sistem hər
+                        baxımdan mükəmməldir. Texniki dəstək komandası həmişəhazırdır. Tövsiyə edirəm!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                             style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.19), rgba(245, 158, 11, 0.063)); border: 1px solid rgba(245, 158, 11, 0.19);">
+                            <span
+                                style="font-family: Rajdhani, sans-serif; font-size: 0.9rem; font-weight: 700; color: rgb(245, 158, 11);">ƏH</span>
+                        </div>
+                        <div>
+                            <div
+                                style="font-family: Rajdhani, sans-serif; font-size: 1rem; font-weight: 700; color: rgb(245, 245, 245);">
+                                Əli Həsənov
+                            </div>
+                            <div
+                                style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(106, 106, 106); font-weight: 400;">
+                                Event Manager, Grand Hotel Baku
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-8">
+                    <button
+                        class="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+                        style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-chevron-left">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </button>
+                    <div class="flex gap-2">
+                        <button class="transition-all duration-300 rounded-full"
+                                style="width: 24px; height: 8px; background: rgb(245, 158, 11);"></button>
+                        <button class="transition-all duration-300 rounded-full"
+                                style="width: 8px; height: 8px; background: rgba(255, 255, 255, 0.15);"></button>
+                        <button class="transition-all duration-300 rounded-full"
+                                style="width: 8px; height: 8px; background: rgba(255, 255, 255, 0.15);"></button>
+                        <button class="transition-all duration-300 rounded-full"
+                                style="width: 8px; height: 8px; background: rgba(255, 255, 255, 0.15);"></button>
+                        <button class="transition-all duration-300 rounded-full"
+                                style="width: 8px; height: 8px; background: rgba(255, 255, 255, 0.15);"></button>
+                    </div>
+                    <button
+                        class="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+                        style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: rgb(138, 138, 138);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-chevron-right">
+                            <path d="m9 18 6-6-6-6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact" class="py-28 relative overflow-hidden" style="background: rgb(11, 11, 11);">
+    <div class="absolute inset-0 opacity-40"
+         style="background: radial-gradient(at 10% 80%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16" style="opacity: 1; transform: translateY(20px);">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                 style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2);"><span
+                    style="font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 700; color: rgb(245, 158, 11); letter-spacing: 0.12em;">ƏLAQƏ</span>
+            </div>
+            <h2 style="font-family: Rajdhani, sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: rgb(255, 255, 255); margin-bottom: 14px; line-height: 1.1;">
+                Bizimlə <span style="color: rgb(245, 158, 11);">Əlaqə</span> Saxlayın</h2>
+            <p style="font-family: Inter, sans-serif; font-size: 0.95rem; color: rgb(122, 122, 122); max-width: 480px; margin: 0px auto; line-height: 1.7;">
+                Məhsul, xidmət və ya layihəniz haqqında məsləhət üçün bizimlə əlaqə saxlayın</p></div>
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+            <div class="p-8 rounded-2xl relative overflow-hidden"
+                 style="background: rgb(13, 13, 13); border: 1px solid rgba(245, 158, 11, 0.12); box-shadow: rgba(0, 0, 0, 0.4) 0px 32px 64px; opacity: 1; ">
+                <div class="absolute top-0 left-8 right-8 h-px"
+                     style="background: linear-gradient(to right, transparent, rgba(245, 158, 11, 0.5), transparent);"></div>
+                <form class="flex flex-col gap-4">
+                    <div><label
+                            style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(138, 138, 138); font-weight: 600; display: block; margin-bottom: 8px; letter-spacing: 0.04em;">ADVƏ
+                            SOYAD</label><input type="text" required="" placeholder="Adınızı daxil edin"
+                                                style="width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 13px 16px; color: rgb(245, 245, 245); font-family: Inter, sans-serif; font-size: 0.875rem; outline: none; transition: 0.2s;">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label
+                                style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(138, 138, 138); font-weight: 600; display: block; margin-bottom: 8px; letter-spacing: 0.04em;">TELEFON</label><input
+                                type="tel" required="" placeholder="+994 __ ___ __ __"
+                                style="width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 13px 16px; color: rgb(245, 245, 245); font-family: Inter, sans-serif; font-size: 0.875rem; outline: none; transition: 0.2s;">
+                        </div>
+                        <div><label
+                                style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(138, 138, 138); font-weight: 600; display: block; margin-bottom: 8px; letter-spacing: 0.04em;">EMAIL</label><input
+                                type="email" placeholder="email@domain.com"
+                                style="width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 13px 16px; color: rgb(245, 245, 245); font-family: Inter, sans-serif; font-size: 0.875rem; outline: none; transition: 0.2s;">
+                        </div>
+                    </div>
+                    <div><label
+                            style="font-family: Inter, sans-serif; font-size: 0.78rem; color: rgb(138, 138, 138); font-weight: 600; display: block; margin-bottom: 8px; letter-spacing: 0.04em;">MESAJINIZ</label>
+                        <textarea required="" rows="5" placeholder="Necə kömək edə bilərik?" style="width: 100%; background: rgba(255, 255,
+                        255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 13px
+                        16px; color: rgb(245, 245, 245); font-family: Inter, sans-serif; font-size: 0.875rem; outline:
+                        none; transition: 0.2s; resize: none;"></textarea></div>
+                    <button type="submit"
+                            class="flex items-center justify-center gap-3 w-full py-4 rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-100 disabled:opacity-70"
+                            style="background: linear-gradient(135deg, rgb(245, 158, 11), rgb(217, 119, 6)); color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-weight: 700; font-size: 0.9rem; box-shadow: rgba(245, 158, 11, 0.2) 0px 8px 24px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-send">
+                            <path
+                                d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+                            <path d="m21.854 2.147-10.94 10.939"></path>
+                        </svg>
+                        Göndər
+                    </button>
+                </form>
+            </div>
+            <div class="flex flex-col gap-5" style="opacity: 1; ">
+                <div class="flex items-start gap-4 p-5 rounded-xl group hover:scale-[1.02] transition-all duration-300"
+                     style="background: rgb(14, 14, 14); border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div
+                        class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110"
+                        style="background: rgba(245, 158, 11, 0.07); border: 1px solid rgba(245, 158, 11, 0.125);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-phone" style="color: rgb(245, 158, 11);">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.68rem; color: rgb(90, 90, 90); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px;">
+                            Telefon
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.9rem; color: rgb(224, 224, 224); font-weight: 500;">
+                            +994 12 555 00 00
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.8rem; color: rgb(90, 90, 90); font-weight: 400;">
+                            +994 50 555 00 00
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl group hover:scale-[1.02] transition-all duration-300"
+                     style="background: rgb(14, 14, 14); border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div
+                        class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110"
+                        style="background: rgba(96, 165, 250, 0.07); border: 1px solid rgba(96, 165, 250, 0.125);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-mail" style="color: rgb(96, 165, 250);">
+                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.68rem; color: rgb(90, 90, 90); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px;">
+                            Email
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.9rem; color: rgb(224, 224, 224); font-weight: 500;">
+                            info@apartura.az
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.8rem; color: rgb(90, 90, 90); font-weight: 400;">
+                            sales@apartura.az
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl group hover:scale-[1.02] transition-all duration-300"
+                     style="background: rgb(14, 14, 14); border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div
+                        class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110"
+                        style="background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.125);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-map-pin" style="color: rgb(52, 211, 153);">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.68rem; color: rgb(90, 90, 90); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px;">
+                            Ünvan
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.9rem; color: rgb(224, 224, 224); font-weight: 500;">
+                            Nizami küçəsi 85
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.8rem; color: rgb(90, 90, 90); font-weight: 400;">
+                            Bakı, Azərbaycan AZ1010
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl group hover:scale-[1.02] transition-all duration-300"
+                     style="background: rgb(14, 14, 14); border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div
+                        class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110"
+                        style="background: rgba(167, 139, 250, 0.07); border: 1px solid rgba(167, 139, 250, 0.125);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-clock" style="color: rgb(167, 139, 250);">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.68rem; color: rgb(90, 90, 90); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px;">
+                            İş Saatları
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.9rem; color: rgb(224, 224, 224); font-weight: 500;">
+                            B.e — Cümə: 09:00–18:00
+                        </div>
+                        <div
+                            style="font-family: Inter, sans-serif; font-size: 0.8rem; color: rgb(90, 90, 90); font-weight: 400;">
+                            Şənbə: 10:00–15:00
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden flex items-center justify-center"
+                     style="height: 180px; background: rgb(14, 14, 14); border: 1px solid rgba(245, 158, 11, 0.12);">
+                    <div class="text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-map-pin"
+                             style="color: rgb(245, 158, 11); margin: 0px auto 8px; display: block;">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <div
+                            style="font-family: Rajdhani, sans-serif; font-size: 0.9rem; font-weight: 700; color: rgb(90, 90, 90); letter-spacing: 0.06em;">
+                            Nizami küçəsi 85, Bakı
+                        </div>
+                        <a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"
+                           class="mt-2 inline-block transition-colors hover:text-amber-400"
+                           style="font-family: Inter, sans-serif; font-size: 0.75rem; color: rgb(74, 74, 74); font-weight: 500;">GoogleMaps-da
+                            aç →</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

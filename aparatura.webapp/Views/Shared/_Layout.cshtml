@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+
+      <meta charset="utf-8"/>
+
+      <title>@(ViewBag.Title ?? "Professional Audio Avadanlıqları | Aparatura")</title>
+
+      <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+      <meta name="description"
+            content="Professional audio avadanlıqları, səs sistemləri, aktiv və passiv kolonlar, subwoofer, mikrofonlar, audio mikserlər, konfrans sistemləri və tədbir avadanlıqlarının satışı. Azərbaycanda zəmanətli və peşəkar audio həlləri."/>
+
+      <meta name="robots" content="index, follow"/>
+
+      <meta name="author" content="Aparatura"/>
+
+      <meta name="theme-color" content="#0f172a"/>
+
+      <meta name="color-scheme" content="light"/>
+
+      <!-- =========================
+           Canonical
+      ========================== -->
+      <link rel="canonical"
+            href="@($"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}")"/>
+
+      <!-- =========================
+           Main CSS
+      ========================== -->
+      <link rel="stylesheet"
+            href="~/css/style.css"
+            asp-append-version="true"/>
+      <link rel="preload"
+            href="~/fonts/Rajdhani-Bold.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin>
+      <link rel="preload"
+            href="~/fonts/Rajdhani-SemiBold.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin>
+      
+      <!-- =========================
+           iziToast CSS
+      ========================== -->
+      <link rel="preload"
+            href="~/css/iziToast.min.css"
+            as="style"
+            onload="this.onload=null;this.rel='stylesheet'"
+            asp-append-version="true"/>
+
+      <noscript>
+            <link rel="stylesheet"
+                  href="~/css/iziToast.min.css"
+                  asp-append-version="true"/>
+      </noscript>
+
+      <!-- =========================
+           Open Graph
+      ========================== -->
+
+      <meta property="og:type"
+            content="website"/>
+
+      <meta property="og:site_name"
+            content="Aparatura"/>
+
+      <meta property="og:locale"
+            content="az_AZ"/>
+
+      <meta property="og:title"
+            content="@(ViewBag.Title ?? "Professional Audio Avadanlıqları | Aparatura")"/>
+
+      <meta property="og:description"
+            content="Professional səs sistemləri, mikrofonlar, aktiv və passiv kolonlar, audio mikserlər, konfrans sistemləri və tədbir avadanlıqları."/>
+
+      <meta property="og:url"
+            content="@($"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}")"/>
+
+      <meta property="og:image"
+            content="@($"{Context.Request.Scheme}://{Context.Request.Host}/images/og-image.jpg")"/>
+
+      <!-- =========================
+           Twitter / X
+      ========================== -->
+
+      <meta name="twitter:card"
+            content="summary_large_image"/>
+
+      <meta name="twitter:title"
+            content="@(ViewBag.Title ?? "Professional Audio Avadanlıqları | Aparatura")"/>
+
+      <meta name="twitter:description"
+            content="Professional səs sistemləri və audio avadanlıqlarının satışı. Azərbaycanda zəmanətli audio həlləri."/>
+
+      <meta name="twitter:image"
+            content="@($"{Context.Request.Scheme}://{Context.Request.Host}/images/og-image.jpg")"/>
+
+      <!-- =========================
+           Favicon
+      ========================== -->
+
+      <link rel="icon"
+            type="image/png"
+            href="~/favicon.png"/>
+
+      <link rel="apple-touch-icon"
+            href="~/favicon.png"/>
+
+</head>
+
+<body>
+
+<!-- =========================
+     Alert
+========================== -->
+
+@await Html.PartialAsync("_alertMessage")
+
+
+<!-- =========================
+     Navbar
+========================== -->
+
+@await Html.PartialAsync("_navbar")
+
+
+<!-- =========================
+     Main Content
+========================== -->
+
+<main class="container">
+      @RenderBody()
+</main>
+
+
+<!-- =========================
+     Footer
+========================== -->
+
+@await Html.PartialAsync("_footer")
+
+
+<!-- =========================
+     WhatsApp Button
+========================== -->
+
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+
+      <button type="button"
+              aria-label="WhatsApp ilə əlaqə saxla"
+              class="relative w-14 h-14 rounded-full flex items-center justify-center shadow-2xl"
+              style="
+                    background: linear-gradient(
+                        135deg,
+                        rgb(37, 211, 102),
+                        rgb(18, 140, 126)
+                    );
+                    box-shadow:
+                        rgba(37, 211, 102, 0.3)
+                        0 8px 32px;
+                ">
+
+            <!-- Animation -->
+            <span class="absolute inset-0 rounded-full animate-ping opacity-40"
+                  style="background: rgb(37, 211, 102);">
+            </span>
+
+            <span class="absolute inset-0 rounded-full animate-ping opacity-20"
+                  style="
+                      background: rgb(37, 211, 102);
+                      animation-delay: 0.5s;
+                  ">
+            </span>
+
+
+            <!-- Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="22"
+                 height="22"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true"
+                 class="text-white">
+
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z">
+                  </path>
+
+            </svg>
+
+      </button>
+
+</div>
+
+
+<!-- =========================
+     JavaScript
+========================== -->
+
+<script src="~/js/site.js"
+        asp-append-version="true"
+        defer>
+</script>
+
+<script src="~/js/iziToast.min.js"
+        asp-append-version="true"
+        defer>
+</script>
+
+</body>
+</html>

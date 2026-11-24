@@ -1,0 +1,47 @@
+@model UpdateSubCategoryDto
+
+
+
+
+<section class="row g-3">
+    <div class="col-12">
+        <form asp-area="Admin"
+              asp-controller="SubCategory"
+              asp-action="Update"
+            asp-route-id="@Model.id"
+              method="post"
+            
+              class="panel">
+
+          
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                  
+                    <label asp-for="@Model.name" class="form-label"></label>
+                    <input type="text" asp-for="@Model.name" class="form-control" />
+                    <span asp-validation-for="@Model.name" class="text-danger"></span>
+                </div>
+               
+               
+                <div class="col-md-6">
+                    <label asp-for="@Model.categoryId" class="form-label">Role Model</label>
+                    <select asp-for="@Model.categoryId" asp-items="@ViewBag.Category" class="form-control">
+                        <option value="">Seçin</option> <!-- boş seçim üçün -->
+                    </select>
+                    <span asp-validation-for="@Model.categoryId" class="text-danger"></span>
+                </div>
+              
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i>
+                    Əlavə et
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>

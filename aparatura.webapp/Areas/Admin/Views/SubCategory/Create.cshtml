@@ -1,0 +1,46 @@
+﻿@model CreateSubCategoryDto
+
+
+
+<section class="row g-3">
+    <div class="col-12">
+        <form asp-area="Admin"
+              asp-controller="SubCategory"
+              asp-action="Create"
+            
+              method="post"
+            
+              class="panel">
+
+          
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                  
+                    <label asp-for="name" class="form-label"></label>
+                    <input type="text" asp-for="name" class="form-control" />
+                    <span asp-validation-for="name" class="text-danger"></span>
+                </div>
+               
+               
+                <div class="col-md-6">
+                    <label asp-for="categoryId" class="form-label">Role Model</label>
+                    <select asp-for="categoryId" asp-items="@ViewBag.Category" class="form-control">
+                        <option value="">Seçin</option> <!-- boş seçim üçün -->
+                    </select>
+                    <span asp-validation-for="categoryId" class="text-danger"></span>
+                </div>
+              
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i>
+                    Əlavə et
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>

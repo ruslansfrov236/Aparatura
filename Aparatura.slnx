@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="aparatura.business/aparatura.business.csproj" />
+  <Project Path="aparatura.data/aparatura.data.csproj" />
+  <Project Path="aparatura.entity/aparatura.entity.csproj" />
+  <Project Path="aparatura.webapp/aparatura.webapp.csproj" />
+</Solution>

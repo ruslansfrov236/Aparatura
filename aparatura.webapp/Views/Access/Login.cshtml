@@ -1,0 +1,52 @@
+﻿@model LoginDto
+
+<section class="row g-3">
+    <div class="col-12">
+        <form 
+              asp-controller="Access"
+              asp-action="Login"
+              method="post"
+              class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2 class="h5 mb-1 section-title">
+                        <i class="bi bi-ui-checks-grid"></i>
+                        <span>Daxil olun</span>
+                    </h2>
+                    <p class="text-muted mb-0">
+                        Məlumatları daxil edin.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+              
+                <div class="col-md-6">
+                    <label asp-for="Password" class="form-label"></label>
+                    <textarea asp-for="Password"
+                              class="form-control"
+                              rows="5"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i>
+                     Əlavə et
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>
+

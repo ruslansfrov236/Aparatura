@@ -1,0 +1,12 @@
+﻿@{
+    var alert = TempData.Get<AlertMessageDto>("Alert");
+}
+
+@if (alert != null)
+{
+    <div id="toast-data"
+         data-type="@alert.type.ToString().ToLowerInvariant()"
+         data-title="@alert.title"
+         data-message="@alert.message">
+    </div>
+}

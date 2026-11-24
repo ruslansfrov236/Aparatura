@@ -1,0 +1,15 @@
+﻿global using aparatura.business.Abstract.Manager;
+global using aparatura.entity.Dto;
+global using Microsoft.AspNetCore.Mvc;
+global using aparatura.entity.Dto.Generic;
+global using aparatura.webapp.Filter;
+global using aparatura.business.Validator;
+global using Microsoft.AspNetCore.Mvc.ViewFeatures;
+global using aparatura.entity.Validator;
+global using aparatura.business.Validator.AbstractValidator;
+global using FluentValidation;
+global using aparatura.entity.Entity.Enum;
+global using Microsoft.AspNetCore.Mvc.Rendering;
+global using Microsoft.AspNetCore.Mvc.Filters;
+global using aparatura.business.Concrete.Manager;
+global using aparatura.business.Abstract.Handler;

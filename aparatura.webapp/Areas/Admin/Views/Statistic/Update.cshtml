@@ -1,0 +1,52 @@
+﻿@model UpdateStatisticDto
+
+
+
+
+<section class="row g-3">
+    <div class="col-12">
+        <form asp-area="Admin"
+              asp-controller="Statistic"
+              asp-action="Update"
+            asp-route-id="@Model.id"
+              method="post"
+            
+              class="panel">
+
+          
+            <div class="row g-3">
+                 <input type="hidden" value="@Model.id"/>
+                <div class="col-md-6">
+                  
+                    <label asp-for="@Model.title" class="form-label"></label>
+                    <input type="text" asp-for="@Model.title" class="form-control" />
+                    <span asp-validation-for="title" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                  
+                    <label asp-for="@Model.value" class="form-label"></label>
+                    <input type="text" asp-for="@Model.value" class="form-control" />
+                    <span asp-validation-for="@Model.value" class="text-danger"></span>
+                </div>
+               
+                <div class="col-md-6">
+                    <label asp-for="@Model.AboutId" class="form-label">Role Model</label>
+                    <select asp-for="@Model.AboutId" asp-items="@ViewBag.About" class="form-control">
+                        <option value="">Seçin</option> <!-- boş seçim üçün -->
+                    </select>
+                    <span asp-validation-for="@Model.AboutId" class="text-danger"></span>
+                </div>
+              
+             
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i>
+                    Əlavə et
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>

@@ -1,0 +1,122 @@
+﻿@model PaginationDto<About>
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <a href="/admin/about/create" class="h5 mb-1 section-title">
+                <i class="bi bi-table"></i>
+                <span>Create</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td><img src="@item.ImageUrl" alt="@item.ImageUrl" /></td>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+
+                    <td>
+                        @if (item.IsDeleted)
+                        {
+                            <span class="badge bg-danger">Silinib</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Silinməyib</span>
+                        }
+                    </td>
+
+                    <td class="text-end">
+
+                        @if (item.IsDeleted)
+                        {
+                            <a asp-action="RestoreDeleted"
+                               asp-route-id="@item.Id"
+                               class="btn btn-success btn-sm">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                                Restore
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-action="Update"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil"></i>
+                                Update
+                            </a>
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil"></i>
+                                Detail
+                            </a>
+                            <a asp-action="SoftDelete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Silmək istədiyinizə əminsiniz?')">
+                                <i class="bi bi-trash"></i>
+                                Soft Delete
+                            </a>
+                        }
+
+                    </td>
+                </tr>
+            }
+
+            </tbody>
+        </table>
+        
+        @if (Model.TotalPages > 1)
+        {
+            <nav>
+                <ul class="pagination justify-content-center">
+
+                    <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.CurrentPage - 1)">
+                            Previous
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.CurrentPage + 1)">
+                            Next
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+    </div>
+</section>

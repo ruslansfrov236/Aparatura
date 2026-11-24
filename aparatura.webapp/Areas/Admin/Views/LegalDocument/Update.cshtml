@@ -1,0 +1,49 @@
+﻿@model UpdateLegalDocumentDto
+
+<section class="row g-3">
+    <div class="col-12">
+        <form asp-area="Admin"
+              asp-controller="LegalDocument"
+              asp-action="Update"
+              asp-route-id="@Model.id"
+              method="post"
+              
+              class="panel">
+
+          
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="@Model.title" class="form-label"></label>
+                    <input asp-for="@Model.title" class="form-control" />
+                    <span asp-validation-for="@Model.title" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="@Model.content" class="form-label"></label>
+                    <input asp-for="@Model.content"
+                          
+                           class="form-control" />
+                    <span asp-validation-for="@Model.content" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="@Model.LegalDocumentType" class="form-label"></label>
+                    <select asp-for="@Model.LegalDocumentType" asp-items="@ViewBag.LegalDocument" class="form-control">
+                        <option value="">Seçin</option> <!-- boş seçim üçün -->
+                    </select>
+                    <span asp-validation-for="@Model.LegalDocumentType" class="text-danger"></span>
+                </div>
+              
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i>
+                    Yenilə
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>

@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Professional Admin Dashboard Template"/>
+
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/admin/assets/css/style.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/iziToast.min.css" asp-append-version="true">
+
+    <link rel="stylesheet" href="~/admin/assets/css/bootstrap.min.css" asp-append-version="true"/>
+    <link rel="icon" type="image/x-icon" href="~/favicon.png" />
+    <link rel="apple-touch-icon" href="~/favicon.png" />
+   
+</head>
+
+<body>
+
+<div class="admin-shell">
+
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    @await Html.PartialAsync("_navbar")
+
+    <div class="admin-main">
+
+        <nav class="navbar admin-navbar navbar-expand bg-white">
+            <div class="container-fluid px-3 px-lg-4">
+
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+
+                <form class="d-none d-md-flex ms-3 flex-grow-1">
+                    <input class="form-control search-input" type="search" placeholder="Search..."/>
+                </form>
+
+                <div class="navbar-actions ms-auto">
+
+                    <button class="icon-button theme-toggle" type="button" data-theme-toggle>
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <div class="dropdown">
+                        <button class="icon-button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Users" asp-action="Index">
+                                New user registered
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Profile -->
+                    <div class="dropdown">
+                        <button class="profile-button dropdown-toggle" data-bs-toggle="dropdown">
+                            @* <img class="avatar-img avatar-sm" *@
+                            @*      src="~/admin/assets/images/avatar/avatar.jpg" *@
+                            @*      asp-append-version="true"/> *@
+
+                            <span class="d-none d-sm-inline">Admin Hasan</span>
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" asp-area="Admin" asp-controller="Profile" asp-action="Index">
+                                    Profile
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" asp-area="Admin" asp-controller="Settings" asp-action="Index">
+                                    Settings
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" asp-area="Admin" asp-controller="Account" asp-action="Logout">
+                                    Sign out
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+          
+            @RenderBody()
+        </main>
+
+    </div>
+    @await Html.PartialAsync("_alertMessage")
+</div>
+
+
+
+<script src="~/admin/assets/js/bootstrap.bundle.min.js"></script>
+<script src="~/admin/assets/js/main.js"></script>
+<script src="~/js/iziToast.min.js"></script>
+
+
+
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
